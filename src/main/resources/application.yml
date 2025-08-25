@@ -1,0 +1,38 @@
+spring:
+
+  application:
+    name: ms-sec-products
+
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/db_products
+    username: ${USER_DB}
+    password: ${USER_PASS}
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      idle-timeout: 600000
+      max-lifetime: 30000
+
+  jpa:
+    database-platform: org.hibernate.dialect.MySQL8Dialect
+    show-sql: true
+    hibernate:
+      ddl-auto: create
+    properties:
+      hibernate:
+        jdbc:
+          batch_size: 20
+        order_inserts: true
+        order_updates: true
+
+logging:
+  level:
+    root: INFO
+    org.hibernate.orm.jdbc.bind: TRACE
+    org.hibernate.orm.jdbc.extract: TRACE
+    org.hibernate.type.descriptor.sql: TRACE
+
+jwt:
+  secret: wjedwoj2390je3209oje9o32ijeiowq3je2918eu128918827782782178h2j7ueh8i
+  expiration-seconds: 3600
